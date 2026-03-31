@@ -3,229 +3,221 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ALU_PRO_V22_OFFICIAL_FIXED</title>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <title>For You My Love ❤️</title>
     <style>
-        :root { --accent: #00ff00; --bg: #0d1117; }
-        * { font-family: 'JetBrains Mono', monospace; box-sizing: border-box; text-transform: lowercase; color: #ffffff; }
-        body { background-color: var(--bg); margin: 0; padding: 12px; }
-        .container { width: 100%; max-width: 600px; margin: auto; }
-        .glass-card { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; padding: 15px; margin-bottom: 15px; }
-        h2 { text-align: center; font-weight: 700; letter-spacing: 2px; padding-bottom: 10px; }
-        .input-row { display: grid; grid-template-columns: 1fr 1fr 0.8fr 1.2fr 45px; gap: 8px; margin-bottom: 15px; align-items: end; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 12px; }
-        label { display: block; margin-bottom: 6px; color: rgba(255,255,255,0.4); font-size: 11px; text-align: center; }
-        input { width: 100%; height: 45px; padding: 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2); background: #000; font-size: 14px; outline: none; text-align: center; }
-        .type-picker { background: #000; border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; height: 45px; cursor: pointer; display: flex; align-items: center; justify-content: center; position: relative; }
-        .type-menu { display: none; position: absolute; top: 50px; right: 0; width: 180px; background: #1a222c; border: 1px solid #444; border-radius: 6px; z-index: 1000; }
-        .type-menu.show { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px; padding: 5px; }
-        .type-option { padding: 5px; border: 1px solid #333; border-radius: 4px; text-align: center; background: #000; height: 45px; display: flex; align-items: center; justify-content: center; }
-        .type-option svg, .selected-display svg { width: 35px; height: 25px; }
-        .btn { padding: 16px; border-radius: 12px; border: none; cursor: pointer; width: 100%; font-weight: bold; font-size: 15px; }
-        .btn-main { background: #fff; color: #000; margin-top: 15px; }
-        .btn-sec { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1); margin-bottom: 15px; }
-        .add-btn { background: #0047AB; color: #fff; width: 45px; height: 45px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 28px; cursor: pointer; }
-        .del-btn { background: #b32d2d; color: #fff; width: 45px; height: 45px; border-radius: 8px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
-        table { width: 100%; border-collapse: collapse; }
-        th { text-align: left; font-size: 11px; color: rgba(255,255,255,0.4); padding-bottom: 10px; border-bottom: 2px solid rgba(255,255,255,0.1); }
-        td { padding: 12px 4px; font-size: 13px; border-bottom: 1px solid rgba(255,255,255,0.05); }
-        .num-cell { text-align: right; font-variant-numeric: tabular-nums; }
-        .total-row td { border-top: 2px solid rgba(255,255,255,0.2); font-weight: 700; font-size: 16px; padding-top: 18px; }
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            height: 100vh; margin: 0; background-color: #000000;
+            font-family: 'JetBrains+Mono', monospace; overflow: hidden; text-align: center;
+        }
+        #fireworksCanvas {
+            position: absolute; top: 0; left: 0; width: 100%; height: 35%;
+            pointer-events: none; z-index: 1; display: none;
+        }
+        #typewriter, #successText {
+            font-size: 16px; color: #FFFFFF; line-height: 2.2;
+            letter-spacing: 1px; min-height: 30px; position: relative; z-index: 2;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
+        }
+        .stage {
+            position: relative; width: 320px; height: 120px;
+            display: flex; justify-content: space-between; align-items: center;
+            opacity: 0; transition: opacity 0.8s ease-in; z-index: 2;
+        }
+        .btn {
+            border: none; color: white; cursor: pointer; font-weight: 500;
+            width: 80px; height: 45px; border-radius: 8px;
+            display: flex; justify-content: center; align-items: center;
+        }
+        #yesBtn { background-color: #0356C5; }
+        #noBtn { background-color: #8B0000; }
+        .emoji-wrapper {
+            position: absolute; left: 50%; transform: translateX(-50%);
+            display: flex; align-items: center; transition: left 0.4s ease-out;
+            z-index: 5;
+        }
+        #mainEmoji { font-size: 50px; }
+        #fistEmoji { font-size: 20px; display: none; }
+        @keyframes flyAway { to { transform: translate(800px, 50px) rotate(450deg); opacity: 0; } }
+        #successScreen { display: none; padding: 25px; width: 90%; max-width: 500px; position: relative; z-index: 2; }
+        #finalEmojis { font-size: 25px; margin-top: 30px; opacity: 0; transition: opacity 2s ease-in; }
+        .cursor { animation: blink 0.7s infinite; color: #FFFFFF; }
+        @keyframes blink { 50% { opacity: 0; } }
     </style>
 </head>
 <body>
 
-<div id="mainPage" class="container">
-    <h2>ALU_PRO_V22</h2>
-    <button class="btn btn-sec" onclick="showPage('settingPage')">settings</button>
-    <div class="glass-card">
-        <div id="windowInputs"></div>
-        <div style="display: flex; gap: 12px; align-items: center; margin-top: 12px;">
-            <div class="add-btn" onclick="addWindow()">+</div>
-            <button class="btn btn-sec" style="width: auto; margin:0; padding: 10px 20px;" onclick="clearAll()">clear all</button>
+    <canvas id="fireworksCanvas"></canvas>
+
+    <audio id="bgMusic" preload="auto"><source src="music1.mp3" type="audio/mpeg"></audio>
+    <audio id="punchSound" src="https://www.soundjay.com/human/sounds/punch-02.mp3" preload="auto"></audio>
+
+    <div id="mainContent">
+        <div id="typewriter"></div>
+        <div class="stage" id="buttonStage">
+            <button id="yesBtn" class="btn" onclick="celebrate()">အင်း</button>
+            <div class="emoji-wrapper" id="emojiWrap"><span id="mainEmoji">😊</span><span id="fistEmoji">🤜</span></div>
+            <button id="noBtn" class="btn" onclick="handlePunch(event)">ဟင့်အင်း</button>
         </div>
-        <button class="btn btn-main" onclick="calculate()">run_calculation</button>
     </div>
-</div>
 
-<div id="resultPage" class="container" style="display:none;">
-    <h2>output_report</h2>
-    <button class="btn btn-sec" onclick="showPage('mainPage')">< return</button>
-    <div id="resultArea"></div>
-    <button class="btn btn-sec" onclick="window.print()">print pdf</button>
-</div>
+    <div id="successScreen">
+        <div id="successText"></div>
+        <div id="finalEmojis">🥺 👉👈 💖</div>
+    </div>
 
-<div id="settingPage" class="container" style="display:none;">
-    <h2>price_database</h2>
-    <div class="glass-card" id="priceInputs" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;"></div>
-    <button class="btn btn-main" onclick="savePrices()">save_to_db</button>
-</div>
+    <script>
+        const firstText = "မောင်တို့ ပြန်ခေါ်ကြမလား...?";
+        const secondText = "စိတ်ဆိုးပြေစေချင်တယ်ကွယ်...\nစိတ်ပျက်နေတယ်ဆိုရင်တောင်\nဒီမောင့်မှာလည်း ခလေးအတွက် အကောင်းဆုံး ကြိုးစားနေတာမို့\nဒီမောင့်ကို နားလည်ပေးပြီး\nအရင်လို ပြန်ချစ်ပေးစေချင်တယ်ကွယ်...";
 
-<script>
-    const labels = ["top frame", "btm frame", "side frame", "lock frame", "hook frame", "wheel frame", "top cap", "btm cap", "wheel", "hook lock", "weatherstrip", "glass (4x6)", "sqft labor"];
-    const defaults = [150800, 200200, 105900, 98300, 98300, 104000, 570, 570, 2800, 13000, 39900, 65000, 9000];
-    const icons = {
-        '2L': `<svg viewBox="0 0 40 40"><rect x="2" y="2" width="36" height="36" fill="none" stroke="white" stroke-width="2.5"/><line x1="20" y1="2" x2="20" y2="38" stroke="white" stroke-width="2.5"/></svg>`,
-        '3L': `<svg viewBox="0 0 40 40"><rect x="2" y="2" width="36" height="36" fill="none" stroke="white" stroke-width="2.5"/><line x1="14" y1="2" x2="14" y2="38" stroke="white" stroke-width="2.5"/><line x1="26" y1="2" x2="26" y2="38" stroke="white" stroke-width="2.5"/></svg>`,
-        '4L': `<svg viewBox="0 0 40 40"><rect x="2" y="2" width="36" height="36" fill="none" stroke="white" stroke-width="2.5"/><line x1="11" y1="2" x2="11" y2="38" stroke="white" stroke-width="2.5"/><line x1="20" y1="2" x2="20" y2="38" stroke="white" stroke-width="2.5"/><line x1="29" y1="2" x2="29" y2="38" stroke="white" stroke-width="2.5"/></svg>`
-    };
+        let idx1 = 0, idx2 = 0;
+        const dpr = window.devicePixelRatio || 1;
 
-    window.onload = () => { loadSettingsUI(); addWindow(); };
+        window.onload = () => { typeWriter1(); };
 
-    function addWindow() {
-        const div = document.createElement('div');
-        div.className = 'input-row';
-        div.innerHTML = `
-            <div><label>h</label><input type="text" class="h-in" onblur="autoFormat(this)"></div>
-            <div><label>w</label><input type="text" class="w-in" onblur="autoFormat(this)"></div>
-            <div><label>qty</label><input type="number" class="q-in" value=""></div>
-            <div><label>type</label><div class="type-picker" onclick="toggleMenu(this)"><div class="selected-display">--</div><input type="hidden" class="t-in">
-            <div class="type-menu"><div class="type-option" onclick="selectType(this,'2L')">${icons['2L']}</div><div class="type-option" onclick="selectType(this,'3L')">${icons['3L']}</div><div class="type-option" onclick="selectType(this,'4L')">${icons['4L']}</div></div></div></div>
-            <div class="del-btn" onclick="removeRow(this)">x</div>`;
-        document.getElementById('windowInputs').appendChild(div);
-    }
-
-    function autoFormat(el) {
-        let val = el.value.trim();
-        if(!val) return;
-        if(/^\d+$/.test(val)) el.value = val + "'";
-        else if(/^\d+\s+\d+$/.test(val)) { let parts = val.split(/\s+/); el.value = parts[0] + "' " + parts[1] + '"'; }
-    }
-
-    function parseInput(val) {
-        if(!val) return 0;
-        let f = val.match(/(\d+)'/), i = val.match(/(\d+)"/);
-        return (f ? parseFloat(f[1]) : 0) + (i ? parseFloat(i[1])/12 : 0) || parseFloat(val) || 0;
-    }
-
-    function barLogic(pieces, price) {
-        let totalAmt = 0;
-        let totalFt = 0;
-        let totalBarsRaw = 0;
-
-        pieces.forEach(p => {
-            let itemPrice = 0;
-            let ratio = 0;
-            totalFt += p;
-
-            if (p > 10) { itemPrice = price; ratio = 1.0; }
-            else if (p > 6.5) { itemPrice = price / 2; ratio = 0.5; }
-            else if (p > 5)   { itemPrice = price / 3; ratio = 1/3; }
-            else if (p > 4)   { itemPrice = price / 4; ratio = 1/4; }
-            else if (p > 3)   { itemPrice = price / 5; ratio = 1/5; }
-            else if (p > 2.5) { itemPrice = price / 6; ratio = 1/6; }
-            else if (p > 2)   { itemPrice = price / 8; ratio = 1/8; }
-            else if (p > 1.5) { itemPrice = price / 10; ratio = 1/10; }
-            else if (p > 1)   { itemPrice = price / 13; ratio = 1/13; }
-            else              { itemPrice = price / 20; ratio = 1/20; }
-
-            totalAmt += itemPrice;
-            totalBarsRaw += ratio;
-        });
-
-        let displayLabel = "";
-        if (totalBarsRaw >= 0.5) {
-            let remainder = totalBarsRaw % 1;
-            let roundedBars = 0;
-            // Rounding logic fixed for integer values
-            if (Math.abs(remainder) < 0.0001) {
-                roundedBars = Math.round(totalBarsRaw);
-            } else if (remainder <= 0.5) {
-                roundedBars = Math.floor(totalBarsRaw) + 0.5;
+        function typeWriter1() {
+            if (idx1 < firstText.length) {
+                document.getElementById("typewriter").innerHTML = firstText.substring(0, idx1 + 1) + '<span class="cursor">|</span>';
+                idx1++; setTimeout(typeWriter1, 100);
             } else {
-                roundedBars = Math.ceil(totalBarsRaw);
+                document.querySelector(".cursor").style.display = "none";
+                document.getElementById("buttonStage").style.opacity = "1";
             }
-            displayLabel = roundedBars + " bar";
-        } else {
-            displayLabel = totalFt.toFixed(1) + " ft";
         }
 
-        return { amt: totalAmt, text: displayLabel, count: Math.ceil(totalBarsRaw) };
-    }
+        function handlePunch(event) {
+            const wrapper = document.getElementById('emojiWrap');
+            const mainEmoji = document.getElementById('mainEmoji');
+            const fist = document.getElementById('fistEmoji');
+            const noBtn = document.getElementById('noBtn');
+            const punchSound = document.getElementById('punchSound');
+            mainEmoji.innerHTML = "😡"; wrapper.style.left = "75%"; 
+            setTimeout(() => {
+                fist.style.display = "inline-block"; punchSound.play();
+                noBtn.style.animation = "flyAway 0.8s forwards";
+                setTimeout(() => { fist.style.display = "none"; mainEmoji.innerHTML = "🙄"; wrapper.style.left = "50%"; }, 400);
+            }, 400);
+        }
 
-    function getGlassSheets(w, h, totalPc) {
-        const sw = 48, sh = 72;
-        let gw = w * 12, gh = h * 12;
-        let f1 = Math.floor(sw/gw) * Math.floor(sh/gh);
-        let f2 = Math.floor(sw/gh) * Math.floor(sh/gw);
-        let perSheet = Math.max(f1, f2);
-        if(perSheet <= 0) perSheet = 1;
-        let raw = totalPc / perSheet;
-        return (raw % 1 > 0 && raw % 1 <= 0.5) ? Math.floor(raw) + 0.5 : Math.ceil(raw);
-    }
+        function celebrate() {
+            const music = document.getElementById('bgMusic');
+            // 4:09 ကစရန် (4*60 + 9 = 249 seconds)
+            music.currentTime = 249; 
+            music.play();
+            document.getElementById('mainContent').style.display = 'none';
+            document.getElementById('successScreen').style.display = 'block';
+            startFireworks();
+            if (idx2 === 0) typeWriter2();
+        }
 
-    function calculate() {
-        let rows = document.querySelectorAll('.input-row'), data = [];
-        rows.forEach(r => {
-            let h = r.querySelector('.h-in').value, w = r.querySelector('.w-in').value, q = r.querySelector('.q-in').value, t = r.querySelector('.t-in').value;
-            if(h && w && q && t) data.push({ h: parseInput(h), w: parseInput(w), q: parseInt(q), t });
-        });
-        if(!data.length) return alert("fill all!");
-        const p = JSON.parse(localStorage.getItem('alu_v22_prices') || '{}'), getP = (i) => parseFloat(p['v'+i] || defaults[i-1]);
+        function typeWriter2() {
+            if (idx2 < secondText.length) {
+                let char = secondText.charAt(idx2);
+                document.getElementById("successText").innerHTML += (char === "\n" ? "<br>" : char);
+                idx2++; setTimeout(typeWriter2, 80);
+            } else { document.getElementById('finalEmojis').style.opacity = "1"; }
+        }
 
-        let lists = { top:[], btm:[], side:[], lock:[], hook:[], wheelF:[] };
-        let caps=0, wheels=0, locks=0, glassSheetsTotal=0, totalSqft=0, totalBarsUsedForWStrip=0;
+        // --- Slow Motion Fireworks 0.65 ---
+        const canvas = document.getElementById('fireworksCanvas');
+        const ctx = canvas.getContext('2d');
+        let fireworks = [];
+        let particles = [];
+        const speedMultiplier = 0.65;
 
-        data.forEach(d => {
-            totalSqft += d.h * d.w * d.q;
-            let leave = parseInt(d.t[0]);
-            let panelW = d.w / leave;
-            glassSheetsTotal += getGlassSheets(panelW, d.h, leave * d.q);
-            for(let i=0; i<d.q; i++) {
-                lists.top.push(d.w); lists.btm.push(d.w);
-                lists.side.push(d.h, d.h);
-                let lC = (d.t === '4L' ? 4 : 2); for(let j=0; j<lC; j++) lists.lock.push(d.h);
-                let hC = (d.t === '3L' ? 4 : (d.t === '4L' ? 4 : 2)); for(let j=0; j<hC; j++) lists.hook.push(d.h);
-                for(let j=0; j<leave*2; j++) lists.wheelF.push(panelW);
+        function resizeCanvas() {
+            const width = window.innerWidth;
+            const height = window.innerHeight * 0.35;
+            canvas.width = width * dpr;
+            canvas.height = height * dpr;
+            ctx.scale(dpr, dpr);
+        }
+
+        function startFireworks() {
+            document.getElementById('fireworksCanvas').style.display = 'block';
+            resizeCanvas();
+            loop();
+        }
+
+        class Firework {
+            constructor() {
+                const h = window.innerHeight * 0.35;
+                this.x = Math.random() * window.innerWidth;
+                this.y = h; 
+                this.targetY = Math.random() * (h * 0.5);
+                this.speed = 2.5 * speedMultiplier;
             }
-            caps += (leave * 2) * d.q; wheels += (leave * 2) * d.q;
-            locks += (d.t === '4L' ? 3 : 2) * d.q;
-        });
+            update() {
+                this.y -= this.speed;
+                if (this.y <= this.targetY) {
+                    this.explode();
+                    return true;
+                }
+                return false;
+            }
+            draw() {
+                ctx.fillStyle = "white";
+                ctx.fillRect(this.x, this.y, 1.2, 3);
+            }
+            explode() {
+                const colors = ['#FFD700', '#FF8C00', '#FFCC00', '#FFFFFF', '#FFFACD'];
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                for (let i = 0; i < 60; i++) {
+                    particles.push(new Particle(this.x, this.y, color));
+                }
+            }
+        }
 
-        let grand = 0;
-        let htm = `<div class="glass-card"><table><thead><tr><th>item</th><th class="num-cell">qty</th><th class="num-cell">price</th><th class="num-cell">amount</th></tr></thead><tbody>`;
-        
-        const specs = [
-            {n:"top frame", l:lists.top, pr:getP(1)}, {n:"btm frame", l:lists.btm, pr:getP(2)},
-            {n:"side frame", l:lists.side, pr:getP(3)}, {n:"lock frame", l:lists.lock, pr:getP(4)},
-            {n:"hook frame", l:lists.hook, pr:getP(5)}, {n:"wheel frame", l:lists.wheelF, pr:getP(6)}
-        ];
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x; this.y = y; this.color = color;
+                const angle = Math.random() * Math.PI * 2;
+                const force = (Math.random() * 4 + 1) * speedMultiplier;
+                this.vx = Math.cos(angle) * force;
+                this.vy = Math.sin(angle) * force;
+                this.gravity = 0.05 * speedMultiplier;
+                this.friction = 0.97;
+                this.alpha = 1;
+                this.decay = (Math.random() * 0.01 + 0.008) * speedMultiplier;
+            }
+            update() {
+                this.vx *= this.friction;
+                this.vy *= this.friction;
+                this.vy += this.gravity;
+                this.x += this.vx;
+                this.y += this.vy;
+                this.alpha -= this.decay;
+                return this.alpha <= 0;
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, 0.8, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+                ctx.restore();
+            }
+        }
 
-        specs.forEach(s => {
-            let res = barLogic(s.l, s.pr);
-            if(s.n === "lock frame") totalBarsUsedForWStrip = res.count;
-            htm += `<tr><td>${s.n}</td><td class="num-cell">${res.text}</td><td class="num-cell">${s.pr.toLocaleString()}</td><td class="num-cell">${Math.ceil(res.amt).toLocaleString()}</td></tr>`;
-            grand += res.amt;
-        });
-
-        let finalWstripFt = Math.ceil((totalBarsUsedForWStrip * 20 * 2) / 50) * 50;
-        if(finalWstripFt === 0 && lists.lock.length > 0) finalWstripFt = 50;
-
-        const acc = [
-            {n:"top cap",q:caps+" pc",a:caps*getP(7),p:getP(7)}, {n:"btm cap",q:caps+" pc",a:caps*getP(8),p:getP(8)},
-            {n:"wheel",q:wheels+" pc",a:wheels*getP(9),p:getP(9)}, {n:"hook lock",q:locks+" pc",a:locks*getP(10),p:getP(10)},
-            {n:"weatherstrip",q:finalWstripFt+"'",a:(finalWstripFt/300)*getP(11),p:getP(11)},
-            {n:"glass total",q:glassSheetsTotal+" sht",a:glassSheetsTotal*getP(12),p:getP(12)},
-            {n:"labor",q:totalSqft.toFixed(2)+" sq",a:totalSqft*getP(13),p:getP(13)}
-        ];
-
-        acc.forEach(i => { htm += `<tr><td>${i.n}</td><td class="num-cell">${i.q}</td><td class="num-cell">${i.p.toLocaleString()}</td><td class="num-cell">${Math.ceil(i.a).toLocaleString()}</td></tr>`; grand += i.a; });
-        
-        let avgRounded = Math.ceil((grand/totalSqft) / 100) * 100;
-        htm += `<tr class="total-row"><td>total amt</td><td colspan="3" class="num-cell" style="color:var(--accent)">${Math.ceil(grand).toLocaleString()}</td></tr>`;
-        htm += `<tr><td style="color:rgba(255,255,255,0.4)">avg/sqft</td><td colspan="3" class="num-cell" style="color:var(--accent)">${avgRounded.toLocaleString()}</td></tr></tbody></table></div>`;
-        
-        document.getElementById('resultArea').innerHTML = htm; showPage('resultPage');
-    }
-
-    function toggleMenu(el) { document.querySelectorAll('.type-menu').forEach(m => { if(m !== el.querySelector('.type-menu')) m.classList.remove('show'); }); el.querySelector('.type-menu').classList.toggle('show'); }
-    function selectType(opt, val) { let p = opt.closest('.type-picker'); p.querySelector('.t-in').value = val; p.querySelector('.selected-display').innerHTML = icons[val]; }
-    function removeRow(btn) { btn.parentElement.remove(); }
-    function showPage(id) { document.querySelectorAll('.container').forEach(p=>p.style.display='none'); document.getElementById(id).style.display='block'; }
-    function loadSettingsUI() { let h = ""; labels.forEach((l,i) => h += `<div><label>${l}</label><input type="number" id="p${i+1}" value="${defaults[i]}"></div>`); document.getElementById('priceInputs').innerHTML = h; let s = localStorage.getItem('alu_v22_prices'); if(s) { let p = JSON.parse(s); labels.forEach((_,i) => document.getElementById('p'+(i+1)).value = p['v'+(i+1)]); } }
-    function savePrices() { let p = {}; labels.forEach((_,i) => p['v'+(i+1)] = document.getElementById('p'+(i+1)).value); localStorage.setItem('alu_v22_prices', JSON.stringify(p)); showPage('mainPage'); }
-    function clearAll() { if(confirm("clear all?")) { document.getElementById('windowInputs').innerHTML=''; addWindow(); } }
-    window.onclick = (e) => { if(!e.target.closest('.type-picker')) document.querySelectorAll('.type-menu').forEach(m => m.classList.remove('show')); }
-</script>
+        function loop() {
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.2)'; 
+            ctx.fillRect(0, 0, window.innerWidth, window.innerHeight);
+            ctx.globalCompositeOperation = 'lighter';
+            if (Math.random() < 0.03) fireworks.push(new Firework());
+            for (let i = fireworks.length - 1; i >= 0; i--) {
+                fireworks[i].draw();
+                if (fireworks[i].update()) fireworks.splice(i, 1);
+            }
+            for (let i = particles.length - 1; i >= 0; i--) {
+                particles[i].draw();
+                if (particles[i].update()) particles.splice(i, 1);
+            }
+            requestAnimationFrame(loop);
+        }
+    </script>
 </body>
-    </html>
-        
+</html>
